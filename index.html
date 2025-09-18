@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--start css link-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"  />
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <!--end css link-->
+    <!--start js link-->
+    <script src="js/bootstrap.js"></script>
+    <script src="js/sweetalert.js"></script>
+    <!--end js link-->
+    <title>Hotel Management System</title>
+</head>
+<body>
+     <nav class="navbar navbar-expand-md shadow-lg fixed-top navbar-dark" style="background: linear-gradient(135deg, #1a5f3f 0%, #2d5a47 50%, #1e4d3a 100%);">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <!-- RP Logo -->
+                <svg width="50" height="50" viewBox="0 0 100 100" class="me-3 rp-logo" style="flex-shrink: 0;">
+                    <defs>
+                        <style>
+                            .logo-text { font-family: 'Arial Black', Arial, sans-serif; font-weight: 900; font-size: 45px; font-style: italic; }
+                            .logo-curve-red { fill: #dc3545; stroke: #dc3545; stroke-width: 0.5; }
+                            .logo-curve-white { fill: #ffffff; stroke: #ffffff; stroke-width: 0.3; }
+                        </style>
+                    </defs>
+                    <!-- Red curve (top) -->
+                    <path class="logo-curve-red" d="M 10 25 Q 50 5 90 25 L 85 20 Q 50 10 15 20 Z"/>
+                    <!-- White curve (top) -->
+                    <path class="logo-curve-white" d="M 15 20 Q 50 10 85 20 L 80 15 Q 50 5 10 15 Z"/>
+                    <!-- Red curve (bottom) -->
+                    <path class="logo-curve-red" d="M 15 80 Q 50 100 85 80 L 90 75 Q 50 90 10 75 Z"/>
+                    <!-- White curve (bottom) -->
+                    <path class="logo-curve-white" d="M 10 75 Q 50 90 90 75 L 85 70 Q 50 85 15 70 Z"/>
+                    <!-- R and P letters -->
+                    <text x="25" y="65" class="logo-text" fill="#000000">R</text>
+                    <text x="55" y="65" class="logo-text" fill="#000000">P</text>
+                </svg>
+                <a href="#" class="navbar-brand text-white fw-bold">
+                    Hotel Management System
+                </a>
+            </div>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mymenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse" id="mymenu">
+              <ul class="navbar-nav w-100 justify-content-end">
+                <li class="nav-item">
+                   <a href="#about" class="nav-link text-white">About</a>
+                </li>
+                <li class="nav-item">
+                   <a href="#services" class="nav-link text-white">Services</a>
+                </li>
+                <li class="nav-item">
+                   <a href="#contact" class="nav-link text-white">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <br><br><br>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-background">
+            <div class="hero-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <i class="fas fa-star me-2"></i>
+                            Trusted by 1000+ Hotels Worldwide
+                        </div>
+                        <h1 class="hero-title">
+                            <span class="gradient-text">Hotel</span><br>
+                            Management<br>
+                            <span class="highlight-text">System</span>
+                        </h1>
+                        <p class="hero-description">
+                            Streamline your hotel operations with our cutting-edge management platform. 
+                            Boost efficiency, enhance guest experience, and maximize revenue with intelligent automation.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">99.9%</div>
+                                <div class="stat-label">Uptime</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">50K+</div>
+                                <div class="stat-label">Bookings</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">Support</div>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary btn-lg hero-btn" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fas fa-sign-in-alt me-2"></i>Get Started
+                            </button>
+                            <button class="btn btn-outline-light btn-lg hero-btn" data-bs-toggle="modal" data-bs-target="#registerModal">
+                                <i class="fas fa-user-plus me-2"></i>Free Trial
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="dashboard-preview">
+                            <div class="preview-header">
+                                <div class="preview-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <div class="preview-title">Hotel Dashboard</div>
+                            </div>
+                            <div class="preview-content">
+                                <div class="preview-stats">
+                                    <div class="preview-stat">
+                                        <div class="preview-stat-icon">
+                                            <i class="fas fa-bed"></i>
+                                        </div>
+                                        <div class="preview-stat-info">
+                                            <div class="preview-stat-number">156</div>
+                                            <div class="preview-stat-label">Rooms</div>
+                                        </div>
+                                    </div>
+                                    <div class="preview-stat">
+                                        <div class="preview-stat-icon">
+                                            <i class="fas fa-calendar-check"></i>
+                                        </div>
+                                        <div class="preview-stat-info">
+                                            <div class="preview-stat-number">89%</div>
+                                            <div class="preview-stat-label">Occupancy</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="preview-chart">
+                                    <div class="chart-bar" style="height: 60%"></div>
+                                    <div class="chart-bar" style="height: 80%"></div>
+                                    <div class="chart-bar" style="height: 45%"></div>
+                                    <div class="chart-bar" style="height: 90%"></div>
+                                    <div class="chart-bar" style="height: 70%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-cards">
+                            <div class="floating-card card-1">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Booking Confirmed</span>
+                            </div>
+                            <div class="floating-card card-2">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>Payment Received</span>
+                            </div>
+                            <div class="floating-card card-3">
+                                <i class="fas fa-bell"></i>
+                                <span>New Guest Check-in</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="services" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-rocket me-2"></i>
+                    Powerful Features
+                </div>
+                <h2 class="section-title">
+                    Everything you need to <span class="gradient-text">manage your hotel</span>
+                </h2>
+                <p class="section-description">
+                    Our comprehensive platform provides all the tools and insights you need to run a successful hotel business.
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3 class="feature-title">Smart Room Management</h3>
+                    <p class="feature-description">
+                        Real-time room status tracking, maintenance scheduling, and automated housekeeping coordination.
+                    </p>
+                    <div class="feature-highlights">
+                        <span class="highlight">Real-time Updates</span>
+                        <span class="highlight">Maintenance Alerts</span>
+                        <span class="highlight">Housekeeping</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="feature-title">Advanced Booking System</h3>
+                    <p class="feature-description">
+                        Intelligent booking engine with conflict detection, pricing optimization, and guest preferences.
+                    </p>
+                    <div class="feature-highlights">
+                        <span class="highlight">Conflict Detection</span>
+                        <span class="highlight">Dynamic Pricing</span>
+                        <span class="highlight">Guest Preferences</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="feature-title">Secure Payment Processing</h3>
+                    <p class="feature-description">
+                        Multi-gateway payment processing with fraud protection and automated invoicing.
+                    </p>
+                    <div class="feature-highlights">
+                        <span class="highlight">Multi-Gateway</span>
+                        <span class="highlight">Fraud Protection</span>
+                        <span class="highlight">Auto Invoicing</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Analytics & Reporting</h3>
+                    <p class="feature-description">
+                        Comprehensive analytics dashboard with revenue insights and performance metrics.
+                    </p>
+                    <div class="feature-highlights">
+                        <span class="highlight">Revenue Analytics</span>
+                        <span class="highlight">Performance Metrics</span>
+                        <span class="highlight">Custom Reports</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Guest Management</h3>
+                    <p class="feature-description">
+                        Complete guest profiles with preferences, history, and personalized service tracking.
+                    </p>
+                    <div class="feature-highlights">
+                        <span class="highlight">Guest Profiles</span>
+                        <span class="highlight">Service History</span>
+                        <span class="highlight">Personalization</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Mobile Responsive</h3>
+                    <p class="feature-description">
+                        Fully responsive design that works perfectly on all devices and screen sizes.
+                    </p>
+                    <div class="feature-highlights">
+                        <span class="highlight">Mobile First</span>
+                        <span class="highlight">Cross Platform</span>
+                        <span class="highlight">Touch Optimized</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" data-count="1000">0</div>
+                        <div class="stat-label">Hotels Worldwide</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" data-count="50000">0</div>
+                        <div class="stat-label">Bookings Processed</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" data-count="250000">0</div>
+                        <div class="stat-label">Happy Guests</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" data-count="99.9">0</div>
+                        <div class="stat-label">% Uptime</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modern-modal">
+                <div class="modal-header modern-header">
+                    <div class="modal-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <div class="modal-title-section">
+                        <h5 class="modal-title">Welcome Back</h5>
+                        <p class="modal-subtitle">Sign in to your account</p>
+                    </div>
+                    <button type="button" class="btn-close modern-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body modern-body">
+                    <form class="login-form modern-form">
+                        <div class="form-group">
+                            <label for="loginEmail" class="form-label modern-label">
+                                <i class="fas fa-envelope me-2"></i>Email Address
+                            </label>
+                            <input type="email" class="form-control modern-input" id="loginEmail" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label modern-label">
+                                <i class="fas fa-lock me-2"></i>Password
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input type="password" class="form-control modern-input" id="loginPassword" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary modern-btn w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                        </button>
+                        <div class="modal-divider">
+                            <span>or</span>
+                        </div>
+                        <div class="social-login">
+                            <button type="button" class="btn btn-outline-secondary social-btn">
+                                <i class="fab fa-google me-2"></i>Continue with Google
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer modern-footer">
+                    <p class="text-center mb-0">
+                        Don't have an account? 
+                        <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerModal" class="modal-link">
+                            Sign up here
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modern-modal">
+                <div class="modal-header modern-header">
+                    <div class="modal-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="modal-title-section">
+                        <h5 class="modal-title">Create Account</h5>
+                        <p class="modal-subtitle">Join thousands of hotels worldwide</p>
+                    </div>
+                    <button type="button" class="btn-close modern-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body modern-body">
+                    <form class="reg-form modern-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="firstName" class="form-label modern-label">
+                                        <i class="fas fa-user me-2"></i>First Name
+                                    </label>
+                                    <input type="text" class="form-control modern-input" id="firstName" name="firstName" placeholder="Enter first name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="lastName" class="form-label modern-label">
+                                        <i class="fas fa-user me-2"></i>Last Name
+                                    </label>
+                                    <input type="text" class="form-control modern-input" id="lastName" name="lastName" placeholder="Enter last name" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label modern-label">
+                                <i class="fas fa-envelope me-2"></i>Email Address
+                            </label>
+                            <input type="email" class="form-control modern-input" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+    <label for="phone" class="form-label modern-label">
+        <i class="fas fa-phone me-2"></i>Phone Number
+    </label>
+    <div class="input-group">
+        <span class="input-group-text">+91</span>
+        <input type="tel" class="form-control modern-input" 
+               id="phone" 
+               name="phone" 
+               placeholder="10-digit mobile number"
+               pattern="[6-9]\d{9}"
+               inputmode="numeric"
+               maxlength="10"
+               title="Enter a 10-digit Indian mobile number starting with 6, 7, 8, or 9"
+               required>
+    </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label modern-label">
+                                <i class="fas fa-lock me-2"></i>Password
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input type="password" class="form-control modern-input" id="password" name="password" placeholder="Create a strong password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill"></div>
+                                </div>
+                                <span class="strength-text">Password strength</span>
+                            </div>
+                        </div>
+                        <div class="form-check modern-check">
+                            <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary modern-btn w-100">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </button>
+                    </form>
+                </div>
+                <div class="modal-footer modern-footer">
+                    <p class="text-center mb-0">
+                        Already have an account? 
+                        <a href="#" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal" class="modal-link">
+                            Sign in here
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--start js link-->
+    <script src="js/index.js"></script>
+    <!--end js link-->
+</body>
+</html>

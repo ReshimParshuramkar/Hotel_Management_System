@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--start css link-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <link rel="stylesheet" href="../css/animate.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <!--end css link-->
+    <!--start js link-->
+    <script src="../js/bootstrap.js"></script>
+    <script type="module" src="../js/sweetalert.js"></script>
+    <!--end js link-->
+    <title>Hotel Dashboard</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-md bg-light shadow-lg fixed-top navbar-light">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <!-- RP Logo -->
+                <svg width="50" height="50" viewBox="0 0 100 100" class="me-3 rp-logo" style="flex-shrink: 0;">
+                    <defs>
+                        <style>
+                            .logo-text { font-family: 'Arial Black', Arial, sans-serif; font-weight: 900; font-size: 45px; }
+                            .logo-curve-red { fill: #dc3545; stroke: #dc3545; stroke-width: 0.5; }
+                            .logo-curve-black { fill: #000000; stroke: #000000; stroke-width: 0.5; }
+                        </style>
+                    </defs>
+                    <!-- Red curve (top) -->
+                    <path class="logo-curve-red" d="M 10 25 Q 50 5 90 25 L 85 20 Q 50 10 15 20 Z"/>
+                    <!-- Black curve (bottom) -->
+                    <path class="logo-curve-black" d="M 15 80 Q 50 100 85 80 L 90 75 Q 50 90 10 75 Z"/>
+                    <!-- R and P letters -->
+                    <text x="25" y="65" class="logo-text" fill="#000000">R</text>
+                    <text x="55" y="65" class="logo-text" fill="#000000">P</text>
+                </svg>
+                <a href="#" class="navbar-brand text-dark fw-bold">
+                    Hotel Management System
+                </a>
+            </div>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mymenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse" id="mymenu">
+                <ul class="navbar-nav w-100 justify-content-end">
+                    <li class="nav-item">
+                        <span class="nav-link text-white" id="userWelcome">Welcome, User</span>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </button>
+                    </li>
+                </ul>
+            </div>
+    </nav>
+    <br><br><br>
+    <!-- Dashboard Content -->
+    <div class="container-fluid mt-5">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 d-md-block sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../hotels.html">
+                                <i class="fas fa-hotel me-2"></i>Browse Hotels
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#dashboard" data-tab="dashboard">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#bookings" data-tab="bookings">
+                                <i class="fas fa-calendar-check me-2"></i>Bookings
+                            </a>
+                        </li>
+                    
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#payments" data-tab="payments">
+                                <i class="fas fa-credit-card me-2"></i>Payments
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <!-- Dashboard Tab -->
+                <div id="dashboard-content" class="tab-content active">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Dashboard</h1>
+                        <div class="btn-toolbar mb-2 mb-md-0">
+                            <div class="btn-group me-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="row mb-4">
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Bookings</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalBookings">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Hotels Booked</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="availableRooms">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-bed fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-info shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Total Revenue</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalRevenue">₹0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-warning shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Hotel Occupancy</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="occupancyRate">0%</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-percentage fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Bookings -->
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Recent Bookings</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" id="recentBookingsTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Booking #</th>
+                                                    <th>Hotel</th>
+                                                    <th>Rooms</th>
+                                                    <th>Check-in</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Data will be loaded here -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newBookingModal">
+                                            <i class="fas fa-plus me-2"></i>New Booking
+                                        </button>
+                                        <button class="btn btn-success" onclick="loadTab('rooms')">
+                                            <i class="fas fa-bed me-2"></i>Manage Rooms
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bookings Tab -->
+                <div id="bookings-content" class="tab-content">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Bookings Management</h1>
+                        <div class="btn-toolbar mb-2 mb-md-0">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newBookingModal">
+                                <i class="fas fa-plus me-2"></i>New Booking
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="bookingsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Booking #</th>
+                                            <th>Hotel</th>
+                                            <th>Rooms</th>
+                                            <th>Check-in</th>
+                                            <th>Check-out</th>
+                                            <th>Total</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payments Tab -->
+                <div id="payments-content" class="tab-content">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Payments</h1>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">My Payments</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" id="paymentsTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Payment #</th>
+                                                    <th>Booking</th>
+                                                    <th>Amount</th>
+                                                    <th>Method</th>
+                                                    <th>Status</th>
+                                                    <th>Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Payments Overview</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-2"><strong>Total Revenue:</strong> <span id="paymentsTotalRevenue">₹0</span></div>
+                                    <div class="mb-2"><strong>This Month:</strong> <span id="paymentsMonthlyRevenue">₹0</span></div>
+                                    <div class="mb-2"><strong>By Method:</strong>
+                                        <ul id="paymentsByMethod" class="mb-0"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rooms Tab -->
+                <div id="rooms-content" class="tab-content">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Room Management</h1>
+                        <div class="btn-toolbar mb-2 mb-md-0">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newRoomModal">
+                                <i class="fas fa-plus me-2"></i>Add Room
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row" id="roomsGrid">
+                        <!-- Room cards will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Other tabs content will be added similarly -->
+            </div>
+        </div>
+    </div>
+
+    <!-- New Booking Modal -->
+    <div class="modal fade" id="newBookingModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Booking</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="newBookingForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="guestEmail" class="form-label">Guest Email</label>
+                                <input type="email" class="form-control" id="guestEmail" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="roomSelect" class="form-label">Room</label>
+                                <select class="form-control" id="roomSelect" required>
+                                    <option value="">Select Room</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="checkIn" class="form-label">Check-in Date</label>
+                                <input type="date" class="form-control" id="checkIn" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="checkOut" class="form-label">Check-out Date</label>
+                                <input type="date" class="form-control" id="checkOut" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="adults" class="form-label">Adults</label>
+                                <input type="number" class="form-control" id="adults" min="1" value="1" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="children" class="form-label">Children</label>
+                                <input type="number" class="form-control" id="children" min="0" value="0">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="infants" class="form-label">Infants</label>
+                                <input type="number" class="form-control" id="infants" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="specialRequests" class="form-label">Special Requests</label>
+                            <textarea class="form-control" id="specialRequests" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="createBooking()">Create Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include main JS file -->
+    <script src="../js/index.js"></script>
+    <!--start js link-->
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

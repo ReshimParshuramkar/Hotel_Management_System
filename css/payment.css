@@ -1,0 +1,7 @@
+.card{border-radius:12px; box-shadow: 0 6px 20px rgba(0,0,0,0.06)}
+.list-group-item{border:1px solid #eee;border-radius:8px;margin-bottom:10px}
+.list-group-item input{margin-top:0}
+#qrSection img{max-width:220px}
+#payNowBtn{min-width:150px}
+label.form-label{font-weight:600;color:#2d2d2d}
+

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Payment</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/fontawesome.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/hotels.css">
+    <link rel="stylesheet" href="css/payment.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hotel</a>
+            <div class="ms-auto">
+                <a href="hotels.html" class="btn btn-outline-primary me-2">Browse Hotels</a>
+                <button class="btn btn-outline-danger" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="m-0">Payment Method</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group" id="paymentMethods">
+                            <label class="list-group-item d-flex align-items-center">
+                                <input class="form-check-input me-3" type="radio" name="paymentMethod" value="debit_card" checked>
+                                <div>
+                                    <div class="fw-semibold">Debit Card</div>
+                                    <small class="text-muted">Pay securely using your debit card</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center">
+                                <input class="form-check-input me-3" type="radio" name="paymentMethod" value="credit_card">
+                                <div>
+                                    <div class="fw-semibold">Credit Card</div>
+                                    <small class="text-muted">Visa, Mastercard, Amex supported</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center">
+                                <input class="form-check-input me-3" type="radio" name="paymentMethod" value="qr">
+                                <div>
+                                    <div class="fw-semibold">QR Code</div>
+                                    <small class="text-muted">Scan and pay using any UPI/Wallet app</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center">
+                                <input class="form-check-input me-3" type="radio" name="paymentMethod" value="cash">
+                                <div>
+                                    <div class="fw-semibold">Cash at Hotel / Skip for now</div>
+                                    <small class="text-muted">Reserve now, pay during check-in</small>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="cardSection" class="mt-4">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label">Card Number</label>
+                                    <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Expiry</label>
+                                    <input type="text" class="form-control" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">CVV</label>
+                                    <input type="password" class="form-control" id="cardCvv" placeholder="***" maxlength="4">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Name on Card</label>
+                                    <input type="text" class="form-control" id="cardName" placeholder="Cardholder Name">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="qrSection" class="mt-4" style="display:none">
+                            <div class="text-center">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=demo@upi&pn=Hotel%20Booking&am=0" alt="Pay QR" class="img-fluid border rounded p-2 bg-white">
+                                <p class="text-muted mt-2">Scan with any UPI/Wallet app to pay</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button id="payNowBtn" class="btn btn-primary">
+                                <i class="fas fa-lock me-2"></i>Pay Now
+                            </button>
+                            <button id="skipBtn" class="btn btn-outline-secondary">
+                                Skip / Cash Payment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h5 class="m-0">Booking Summary</h5>
+                        <span class="badge bg-success" id="bookingStatus">Pending</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-grow-1">
+                                <div class="fw-semibold" id="hotelName">Hotel</div>
+                                <div class="small text-muted">Check-in <span id="checkIn"></span> · Check-out <span id="checkOut"></span></div>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 mt-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Room price</span>
+                                <span id="roomPrice">₹0</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Nights</span>
+                                <span id="nights">0</span>
+                            </div>
+                            <div class="d-flex justify-content-between fw-semibold fs-5 mt-2">
+                                <span>Total</span>
+                                <span id="total">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/bootstrap.js"></script>
+    <script src="js/sweetalert.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+<style>
+/* minimal inline fallback if css/payment.css not found */
+.list-group-item{cursor:pointer}
+</style>
+</html>
+
+
