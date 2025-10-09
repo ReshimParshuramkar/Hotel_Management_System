@@ -82,14 +82,18 @@
                             </div>
                         </div>
 
-                        <div id="qrSection" class="mt-4" style="display:none">
-                            <div class="text-center">
-                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=demo@upi&pn=Hotel%20Booking&am=0" alt="Pay QR" class="img-fluid border rounded p-2 bg-white">
-                                <p class="text-muted mt-2">Scan with any UPI/Wallet app to pay</p>
-                            </div>
-                        </div>
+                        <div id="qrSection" class="mt-4" style="display: none;">
+    <div class="text-center">
+        <img 
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=demo@upi&pn=Hotel%20Booking&am=0" 
+            alt="Pay QR" 
+            class="img-fluid border rounded p-2 bg-white"
+        >
+        <p class="text-muted mt-2">Scan with any UPI/Wallet app to pay</p>
+    </div>
+</div>
 
-                        <div class="d-flex gap-2 mt-4">
+<div class="d-flex gap-2 mt-4">
                             <button id="payNowBtn" class="btn btn-primary">
                                 <i class="fas fa-lock me-2"></i>Pay Now
                             </button>
